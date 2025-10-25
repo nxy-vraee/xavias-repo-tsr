@@ -1,0 +1,15 @@
+[
+  {
+    "user_id": 1,
+    "username": "test",
+    "password": "test",
+    "characters": [],
+    "inbox": [],
+    "friends": [],
+    "isBanned": false,
+    "cores": 0,
+    "money": 0,
+    "volleyball": 0,
+    "tickets": 0
+  }
+]

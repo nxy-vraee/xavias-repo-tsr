@@ -1,0 +1,22 @@
+[
+  {
+    "char_id": 1001,
+    "char_name": "Ryuu",
+    "char_rank": 4,
+    "char_role": 1,
+    "default_stats": {
+      "jump": 150,
+      "attack": 150,
+      "defense": 150,
+      "speed": 150,
+      "stamina": 200
+    },
+    "max_stats": {
+      "jump": 200,
+      "attack": 1083,
+      "defense": 167,
+      "speed": 200,
+    },
+    "skins": []
+  }
+]
