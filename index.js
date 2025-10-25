@@ -107,7 +107,17 @@ app.post("/signup", (req, res) => {
 
 // === LOGIN ===
 app.post("/login", (req, res) => {
-  const { username, password } = req.body;
+  const { username, password, accessToken } = req.body;
+
+  if (accessToken) {
+    const decoded = verifyToken(accessToken);
+    if (!decoded) return sendError(res, "EXPIRED_TOKEN", 401);
+    const db = readDB();
+    const user = db.find(u => u.user_id === decoded.user_id);
+    if (!user) return sendError(res, "INVALID_ACCOUNT");
+    if (user.is_banned) return sendError(res, "ACCOUNT_BANNED", 403);
+    return sendSuccess(res, { accessToken, user_id: user.user_id, expires_in: "24h" }, "Login successful");
+  }
   if (!username || !password) return sendError(res, "MISSING_FIELDS");
 
   const db = readDB();
